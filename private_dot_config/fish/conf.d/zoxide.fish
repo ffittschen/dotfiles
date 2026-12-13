@@ -1,1 +1,1 @@
-/opt/homebrew/bin/zoxide init fish | source
+cached_init /opt/homebrew/bin/zoxide init fish

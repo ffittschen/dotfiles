@@ -2,9 +2,9 @@
 {{ if eq .chezmoi.os "darwin" -}}
 if status --is-interactive
 {{   if lookPath "/opt/homebrew/bin/brew" -}}
-  eval "$(/opt/homebrew/bin/brew shellenv fish)"
+  cached_init /opt/homebrew/bin/brew shellenv fish
 {{   else if lookPath "/usr/local/bin/brew" -}}
-  eval "$(/usr/local/bin/brew shellenv fish)"
+  cached_init /usr/local/bin/brew shellenv fish
 {{   end -}}
 end
 {{ end }}
@@ -17,7 +17,7 @@ set -gx PNPM_HOME "$HOME/Library/pnpm"
 fish_add_path --global --append --path $PNPM_HOME
 # pnpm end
 
-starship init fish | source
+cached_init starship init fish --print-full-init
 
 # peon-ping quick controls
 function peon; bash {{ .chezmoi.homeDir }}/.claude/hooks/peon-ping/peon.sh $argv; end
