@@ -29,7 +29,22 @@ managed_arrays='
 {
   "permissions": {
     "additionalDirectories": ["~/Code/personal-wiki"],
-    "allow": ["Read(~/Code/personal-wiki/**)", "Edit(~/Code/personal-wiki/**)"]
+    "allow": ["Read(~/Code/personal-wiki/**)", "Edit(~/Code/personal-wiki/**)"],
+    "deny": ["mcp__fnox__get_secret", "Bash(fnox get:*)"]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Secrets broker: fnox serves named secrets from a password manager. The secrets the agent may use are the [mcp] secrets list in ~/.config/fnox/config.toml, and they reach commands only as environment variables through the fnox exec tool"
+    ],
+    "allow": [
+      "$defaults",
+      "Running a command through the fnox MCP exec tool is routine when the command reads a secret from its environment and uses it, for example as an API credential. Not covered: a command that prints, encodes or transmits the value itself"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Revealing the value of a secret that fnox or a password manager serves: printing, logging, base64-encoding or writing it to a file, or sending it anywhere other than the service it authenticates to. Secrets are used only as environment variables inside the command that needs them"
+    ]
   },
   "sandbox": {
     "filesystem": {
@@ -49,5 +64,9 @@ echo "$current" | jq --argjson managed "$managed" --argjson arrays "$managed_arr
   (. * $managed)
   | union(["permissions", "additionalDirectories"])
   | union(["permissions", "allow"])
+  | union(["permissions", "deny"])
+  | union(["autoMode", "environment"])
+  | union(["autoMode", "allow"])
+  | union(["autoMode", "soft_deny"])
   | union(["sandbox", "filesystem", "allowWrite"])
 '
