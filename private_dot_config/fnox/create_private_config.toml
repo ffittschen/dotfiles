@@ -1,0 +1,13 @@
+# Machine-local fnox config. chezmoi creates this file once and never overwrites it.
+# Shared settings (1Password provider, MCP tools) come from shared.toml.
+import = ["./shared.toml"]
+
+# Secrets the agent may reach through `fnox mcp`. All of them are resolved on the
+# first tool call, so list only what comes up again and again.
+[mcp]
+secrets = []
+
+# Values are op:// references only, never the secret itself.
+# Look up one-off secrets with `op read` instead.
+[secrets]
+# NAME = { provider = "op", value = "op://<vault>/<item>/<field>", description = "…" }

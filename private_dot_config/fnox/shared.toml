@@ -1,0 +1,9 @@
+# Shared fnox settings, imported by the machine-local ~/.config/fnox/config.toml.
+# Holds no secrets and no vault references; those stay in the local file.
+
+[providers.op]
+type = "1password"
+
+# Agents get `exec` only: values never reach the model, and output is redacted.
+[mcp]
+tools = ["exec"]
