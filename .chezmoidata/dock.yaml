@@ -1,0 +1,45 @@
+# The Dock, section by section, with a small spacer after each. `mise run dotfiles:dock` builds it.
+# A Mac gets the `both` apps, then the ones for its kind. Apps that aren't installed are skipped.
+# "xcode:" stands for the newest installed Xcode, and a path after it is inside that Xcode.
+dock:
+  sections:
+    # Main
+    - both:
+        - /Applications/Safari.app
+        - /Applications/Rex.app
+        - /Applications/Mud.app
+      work:
+        - /Applications/Zed.app
+        - "xcode:"
+        - "xcode:/Contents/Applications/DeviceHub.app"
+      personal:
+        - /Applications/Brave Browser.app
+        - /Applications/Claude.app
+    # Talk
+    - both: []
+      work:
+        - /Applications/Slack.app
+        - /Applications/Microsoft Teams.app
+        - /Applications/Microsoft Outlook.app
+      personal:
+        - /System/Applications/Mail.app
+        - /System/Applications/Messages.app
+    # Plan and look up
+    - both:
+        - /System/Applications/Calendar.app
+        - /Applications/Obsidian.app
+      work: []
+      personal:
+        - /System/Applications/Photos.app
+    # Tools
+    - both:
+        - /Applications/1Password.app
+        - /Applications/Spotify.app
+        - /System/Applications/System Settings.app
+      work:
+        - /Applications/Tower.app
+      personal: []
+  # Right of the divider, relative to the home folder
+  folders:
+    - Pictures/Screenshots
+    - Downloads
