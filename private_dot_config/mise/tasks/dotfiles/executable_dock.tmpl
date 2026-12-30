@@ -18,7 +18,9 @@ for arg in "$@"; do
   esac
 done
 
-xcode="$(find "$root/Applications" -maxdepth 1 -name 'Xcode-*.app' | sort -V | tail -n 1)"
+# The "-z" sorts a finished version after its betas and release candidates.
+xcode="$(find "$root/Applications" -maxdepth 1 -name 'Xcode-*.app' |
+  sed -E 's/(Xcode-[0-9.]+)\.app$/\1-z.app/' | sort -V | tail -n 1 | sed 's/-z\.app$/.app/')"
 [ -n "$xcode" ] || xcode="$root/Applications/Xcode.app"
 
 # Print the installed apps of one section and a spacer, or nothing if none is installed.

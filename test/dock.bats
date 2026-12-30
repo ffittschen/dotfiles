@@ -72,6 +72,18 @@ layout() {
   assert_lacks 27.9.0 Xcodes.app
 }
 
+@test "a finished Xcode wins over its beta, and a newer beta over both" {
+  mkdir -p "$ROOT/Applications/Xcode-28.0.0.app" "$ROOT/Applications/Xcode-28.0.0-Beta.6.app" \
+    "$ROOT/Applications/Xcode-28.0.0-Release.Candidate.app"
+  dock work
+  run layout
+  assert_has ",Xcode-28.0.0,"
+  mkdir "$ROOT/Applications/Xcode-28.1.0-Beta.app"
+  dock work
+  run layout
+  assert_has ",Xcode-28.1.0-Beta,"
+}
+
 @test "no Xcode" {
   rm -r "$ROOT/Applications/Xcode-27.9.0.app" "$ROOT/Applications/Xcode-27.10.0.app"
   run dock work
