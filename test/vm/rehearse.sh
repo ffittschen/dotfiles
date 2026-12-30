@@ -90,7 +90,7 @@ chezmoi managed --include=files --path-style=absolute | while read -r file; do s
 brew list --versions
 mise ls --installed
 for domain in NSGlobalDomain com.apple.dock com.apple.finder com.apple.Safari com.apple.universalaccess; do
-  echo "$domain $(defaults export "$domain" - | grep -v -i -e stamp -e mod-count | shasum -a 256)"
+  defaults read "$domain" | grep -v -i -e stamp -e mod-count | sed "s/^/$domain /"
 done
 dscl . -read "/Users/$USER" UserShell
 GUEST
