@@ -103,8 +103,8 @@ bootstrap >"$cache/second-run" 2>&1 || { cat "$cache/second-run"; fail "The seco
 cat "$cache/second-run"
 state >"$cache/after"
 diff "$cache/before" "$cache/after" || fail "The second run changed something."
-if grep -E '==> Installing (Homebrew|mise|Claude Code)' "$cache/second-run"; then
-  fail "The second run installed something again."
+if grep -E '==> Installing (Homebrew|mise|Claude Code)|Registering Claude plugin' "$cache/second-run"; then
+  fail "The second run repeated an installation."
 fi
 
 step "Starting each shell"
