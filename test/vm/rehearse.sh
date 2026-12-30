@@ -89,7 +89,8 @@ cd ~
 chezmoi managed --include=files --path-style=absolute | while read -r file; do shasum -a 256 "$file"; done
 brew list --versions
 mise ls --installed
-for domain in NSGlobalDomain com.apple.dock com.apple.finder com.apple.Safari com.apple.universalaccess; do
+dockutil --list | cut -f 1,3
+for domain in NSGlobalDomain com.apple.finder com.apple.Safari com.apple.universalaccess; do
   defaults read "$domain" | grep -v -i -e stamp -e mod-count | sed "s/^/$domain /"
 done
 dscl . -read "/Users/$USER" UserShell
