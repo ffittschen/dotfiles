@@ -54,7 +54,7 @@ declared() {
     for version in new old; do
       machine_status "$kind" "$version"
       assert_ok
-      assert_has "brew:ripgrep" "com.apple.dock tilesize" "login_shell"
+      assert_has "brew:ripgrep" "com.apple.dock tilesize" "com.apple.Safari.SandboxBroker ShowDevelopMenu" "login_shell"
       assert_lacks WARN ERROR
     done
   done
