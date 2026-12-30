@@ -13,6 +13,7 @@ setup() {
   fake curl 'while [ $# -gt 0 ]; do if [ "$1" = -o ]; then echo changed >"$2"; fi; shift; done'
   fake sudo 'exec "$@"'
   fake installer
+  fake defaults
   fake op 'echo account'
   fake gh
   # `chezmoi data` answers with the kind given in KIND.
@@ -84,6 +85,16 @@ read_log() { run cat "$LOG"; }
   read_log
   assert_lacks curl self-update "installer -pkg"
   assert_has "bootstrap packages apply --yes --manager brew" "--manager mas" "claude install" "chezmoi init" "work=true,personal=false"
+}
+
+@test "the region is written once more, with the value from the mise config" {
+  with_homebrew
+  with_mise
+  run bootstrap work
+  assert_ok
+  region="$(sed -n 's/^AppleLocale = "\(.*\)"$/\1/p' "$REPO/private_dot_config/mise/conf.d/machine.toml.tmpl")"
+  run grep -A 1 "^mise bootstrap --skip packages --yes" "$LOG"
+  assert_has "defaults write NSGlobalDomain AppleLocale -string $region"
 }
 
 @test "a second run repeats no installer" {

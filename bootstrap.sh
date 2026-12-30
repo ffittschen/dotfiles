@@ -83,6 +83,8 @@ fi
 
 step "Installing tools and applying macOS settings"
 "$mise" bootstrap --skip packages --yes
+# macOS reads the region from a second file, .GlobalPreferences_m.plist. On a new Mac, mise doesn't update that one.
+defaults write NSGlobalDomain AppleLocale -string "en_US@rg=dezzzz"
 
 if ! command -v claude >/dev/null; then
   step "Installing Claude Code"
