@@ -1,6 +1,8 @@
 README.md
 AGENTS.md
 CLAUDE.md
+bootstrap.sh
+renovate.json
 test/
 .config/mise/conf.d/sixt.toml
 

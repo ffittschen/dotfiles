@@ -4,7 +4,7 @@ zed() { render "$1" .config/zed/settings.json; }
 
 @test "no internal names" {
   run git -C "$REPO" grep -niI sixt -- . ':!test/public.bats'
-  [ "$output" = ".chezmoiignore:5:.config/mise/conf.d/sixt.toml" ] || { echo "$output"; return 1; }
+  [ "$output" = ".chezmoiignore:7:.config/mise/conf.d/sixt.toml" ] || { echo "$output"; return 1; }
 }
 
 @test "zed without a local file" {

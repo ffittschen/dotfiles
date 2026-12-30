@@ -31,7 +31,7 @@ setup() { load helper; }
   use_kind work
   run test_chezmoi managed
   assert_ok
-  for file in README.md AGENTS.md test; do
+  for file in README.md AGENTS.md bootstrap.sh renovate.json test; do
     if grep -qx "$file" <<<"$output"; then echo "deployed: $file"; return 1; fi
   done
 }

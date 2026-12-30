@@ -1,23 +1,51 @@
 # Dotfiles
 
-This is my public repo for my dotfiles setup. Basically, this is a mix of scripts, used to install applications on a freshly reinstalled Mac
-and dotfiles, which will restore my settings.
+My public dotfiles, and one script that sets up a new Mac for work or personal use.
 
-These dotfiles are managed using [chezmoi](https://www.chezmoi.io)
+- [chezmoi](https://www.chezmoi.io) keeps the config files.
+- [mise](https://mise.jdx.dev) installs apps and tools and applies macOS settings, from [its config](private_dot_config/mise).
 
-## Clean macOS Setup
+## Set up a new Mac
 
-Follow these install instructions to setup a new Mac.
+It needs Apple silicon and an administrator account.
 
-1. Install Xcode through App Store
-2. Launch Terminal.app
-3. Install [Homebrew](https://brew.sh)
-4. Run the [chezmoi installation command](https://www.chezmoi.io/install/): `sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply ffittschen`
-5. Open System Preferences > Security & Privacy
-6. Allow Full Disk Access for iTerm.app
-7. Launch iTerm.app
-8. Enable biometric unlock in the 1Password app.
-9. Establish 1Password session: `eval (op signin)`
-10. Run `chezmoi update` to complete the setup
+1. In System Settings > Privacy & Security > Full Disk Access, turn on Terminal. Some Safari and accessibility settings can't be changed without it.
+2. Install Apple's command line tools, and wait until they're done:
 
-Your Mac is now ready to use!
+   ```bash
+   xcode-select --install
+   ```
+
+3. Clone this repo and start the setup:
+
+   ```bash
+   git clone https://github.com/ffittschen/dotfiles.git ~/.local/share/chezmoi
+   ~/.local/share/chezmoi/bootstrap.sh work      # or: personal
+   ```
+
+4. The script stops once and asks you to sign in to 1Password and the App Store.
+5. Log out and in again.
+
+If a step fails, fix the cause and start the script again. It skips what's already done.
+
+### By hand
+
+- Install [Rex](https://superlogical.com) and [Mud](https://github.com/joseph/mud). Homebrew doesn't have them.
+- Install Xcode with `xcodes install --latest`.
+- Give Rex Full Disk Access, as above for Terminal.
+- Run `gh auth login`, then `gh extension install github/gh-stack`.
+- Run `chezmoi apply` afterwards. The Dock picks up the new apps.
+
+## Daily use
+
+| Command | What it does |
+|---|---|
+| `mise run dotfiles:check` | Shows where this Mac differs from the repo. It changes nothing. |
+| `chezmoi diff`, then `chezmoi apply` | Previews, then applies config files and the Dock |
+| `mise bootstrap` | Installs missing packages and tools, and applies macOS settings |
+| `mise run dotfiles:dock` | Rebuilds the Dock from [the list](.chezmoidata/dock.yaml) |
+| `bu` | Updates everything from Homebrew |
+| `mise upgrade` | Updates the tools in `~/.config/mise/config.toml`. Bring the new versions back with `chezmoi re-add ~/.config/mise/config.toml`. |
+| `bats test` | Checks the repo for both kinds of Mac |
+
+Packages for both kinds of Mac are in [machine.toml](private_dot_config/mise/conf.d/machine.toml.tmpl), the rest in [config.work.toml](private_dot_config/mise/config.work.toml) and [config.personal.toml](private_dot_config/mise/config.personal.toml). Something only one Mac needs goes into an untracked file in `~/.config/mise/conf.d/`.
