@@ -63,7 +63,12 @@ fi
 
 heading "Installed, but not declared"
 if output="$(mise bootstrap packages prune --dry-run 2>"$errors")"; then
-  differences "$(sed -n 's/^remove \(.*\)@[^@]*$/\1/p' <<<"$output")"
+  # Leaves out what was only installed for another formula, such as the tools to build it.
+  cellar="$(brew --cellar 2>/dev/null)"
+  differences "$(sed -n 's/^remove \(.*\)@[^@]*$/\1/p' <<<"$output" | while read -r package; do
+    cat "$cellar/${package##*[:/]}"/*/INSTALL_RECEIPT.json 2>/dev/null |
+      jq -se 'any(.[]; .installed_on_request == false)' >/dev/null || echo "$package"
+  done)"
 else
   not_checked "mise bootstrap packages prune --dry-run"
 fi

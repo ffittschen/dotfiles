@@ -36,7 +36,13 @@ casks() {
       jq '{installed_as_dependency: .}' >"$BATS_TEST_TMPDIR/Caskroom/${cask%:*}/.metadata/INSTALL_RECEIPT.json"
     json="$json${json:+,}{\"token\":\"${cask%:*}\"}"
   done
-  fake "$FAKES/brew" 'case "$*" in *--caskroom*) echo "'"$BATS_TEST_TMPDIR"'/Caskroom" ;; *info*) echo "{\"casks\":['"${json//\"/\\\"}"']}" ;; *) exit 9 ;; esac'
+  fake "$FAKES/brew" 'case "$*" in *--caskroom*) echo "'"$BATS_TEST_TMPDIR"'/Caskroom" ;; *--cellar*) echo "'"$BATS_TEST_TMPDIR"'/Cellar" ;; *info*) echo "{\"casks\":['"${json//\"/\\\"}"']}" ;; *) exit 9 ;; esac'
+}
+
+# Homebrew has this undeclared formula, asked for by name (true) or only installed for another one (false).
+formula() {
+  mkdir -p "$BATS_TEST_TMPDIR/Cellar/$1/1.0"
+  echo "{\"installed_on_request\": $2}" >"$BATS_TEST_TMPDIR/Cellar/$1/1.0/INSTALL_RECEIPT.json"
 }
 
 check() {
@@ -94,6 +100,16 @@ check() {
   [ "$status" -eq 1 ]
   assert_has "brew:nmap" "brew-cask:karabiner-elements"
   assert_lacks "brew-cask:zed" "brew-cask:rectangle" microsoft-auto-update
+}
+
+@test "formula that was only needed to build another one" {
+  formula pkgconf false
+  formula nmap true
+  fake "$FAKES/mise" 'case "$*" in *prune*) echo "remove brew:pkgconf@1.0"; echo "remove brew:nmap@1.0" ;; *) cat "'"$BATS_TEST_TMPDIR"'/status.json" ;; esac'
+  run check
+  [ "$status" -eq 1 ]
+  assert_has "brew:nmap"
+  assert_lacks pkgconf
 }
 
 @test "1Password locked" {
