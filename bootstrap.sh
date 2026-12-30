@@ -4,7 +4,7 @@
 
 set -eufo pipefail
 
-mise_version="2026.12.21"
+mise_version="v2026.12.21"
 mise_installer_sha256="5adcd18f262141d12b7d192c0c0828377dcb7506eefdf73d58f9fe4db61efcba"
 # Homebrew's installer package is signed by its lead maintainer Patrick Linnane.
 homebrew_team_id="927JGANW46"
@@ -56,10 +56,10 @@ fi
 
 if [ ! -x "$mise" ]; then
   step "Installing mise"
-  download mise-install.sh "https://github.com/jdx/mise/releases/download/v$mise_version/install.sh"
+  download mise-install.sh "https://github.com/jdx/mise/releases/download/$mise_version/install.sh"
   echo "$mise_installer_sha256  $downloads/mise-install.sh" | shasum -a 256 --check --quiet ||
     fail "mise's installer doesn't have the expected checksum."
-  MISE_VERSION="v$mise_version" bash "$downloads/mise-install.sh"
+  MISE_VERSION="$mise_version" bash "$downloads/mise-install.sh"
   "$mise" self-update --yes
 fi
 
