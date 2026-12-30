@@ -1,0 +1,22 @@
+{{- if (eq .chezmoi.os "darwin") -}}
+#!/usr/bin/env bash
+
+set -eufo pipefail
+
+# Runs again when the list changes, or when an app on it is installed or removed:
+# {{ include ".chezmoidata/dock.yaml" | sha256sum }}
+{{- $kind := ternary "work" "personal" .work }}
+{{- range .dock.sections }}
+{{-   range concat .both (get . $kind) }}
+{{-     if and (not (hasPrefix "xcode:" .)) (stat .) }}
+# {{ . }}
+{{-     end }}
+{{-   end }}
+{{- end }}
+{{- if .work }}
+{{-   range glob "/Applications/Xcode*.app" }}
+# {{ . }}
+{{-   end }}
+{{- end }}
+"$HOME/.config/mise/tasks/dotfiles/dock"
+{{ end -}}

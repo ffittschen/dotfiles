@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+#MISE description="Build the Dock from the dotfiles, or compare it with them"
+#USAGE flag "--check" help="Change nothing, print the differences, and exit 1 if there are any"
+#USAGE arg "[plist]" help="Work on this Dock file instead of your own Dock"
+{{- $kind := ternary "work" "personal" .work }}
+
+set -eufo pipefail
+
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+root="${DOCK_APPS_ROOT:-}"
+check=false
+plist=()
+for arg in "$@"; do
+  case "$arg" in
+    --check) check=true ;;
+    -*) echo "dotfiles:dock: unknown option $arg" >&2; exit 2 ;;
+    *) plist=("$arg") ;;
+  esac
+done
+
+# The "-z" sorts a finished version after its betas and release candidates.
+xcode="$(find "$root/Applications" -maxdepth 1 -name 'Xcode-*.app' |
+  sed -E 's/(Xcode-[0-9.]+)\.app$/\1-z.app/' | sort -V | tail -n 1 | sed 's/-z\.app$/.app/')"
+[ -n "$xcode" ] || xcode="$root/Applications/Xcode.app"
+
+# Print the installed apps of one section and a spacer, or nothing if none is installed.
+section() {
+  local app found=false
+  for app in "$@"; do
+    case "$app" in
+      xcode:*) app="$xcode${app#xcode:}" ;;
+      *) app="$root$app" ;;
+    esac
+    if [ -d "$app" ]; then
+      echo "apps $app"
+      found=true
+    fi
+  done
+  if $found; then echo "apps spacer"; fi
+}
+
+wanted() {
+{{- range .dock.sections }}
+  section{{ range concat .both (get . $kind) }} {{ . | squote }}{{ end }}
+{{- end }}
+{{- range .dock.folders }}
+  echo "others $HOME/{{ . }}"
+{{- end }}
+  echo "others spacer"
+}
+
+# Print the Dock in the format of `wanted`.
+current() {
+  dockutil --list ${plist[@]+"${plist[@]}"} | while IFS= read -r line; do
+    # The fields are label, path, section, and more. An empty path is a spacer.
+    path="${line#*$'\t'}"
+    section="${path#*$'\t'}"
+    path="${path%%$'\t'*}"
+    case "$section" in
+      persistentApps*) section=apps ;;
+      persistentOthers*) section=others ;;
+      *) continue ;;
+    esac
+    path="${path#file://}"
+    path="$(printf '%b' "${path//%/\\x}")"
+    echo "$section ${path:-spacer}"
+  done
+}
+
+# The Dock stores Safari's real location, and folders with a slash at the end.
+normalize() {
+  sed -e "s|^\(apps\) $root/|\1 /|" -e 's|/$||' \
+    -e 's|^apps /System/Volumes/Preboot/Cryptexes/App/System/Applications/|apps /Applications/|'
+}
+
+if $check; then
+  if ! dock="$(current)" || [ -z "$dock" ]; then
+    echo "The Dock could not be read" >&2
+    exit 2
+  fi
+  differences="$(diff <(wanted | normalize) <(normalize <<<"$dock") |
+    sed -n -e 's/^< [a-z]* /missing here: /p' -e 's/^> [a-z]* /not expected here: /p')" || true
+  [ -n "$differences" ] || exit 0
+  echo "$differences"
+  exit 1
+fi
+
+if [ ${#plist[@]} -eq 0 ]; then mkdir -p "$HOME/Pictures/Screenshots"; fi
+
+dockutil --remove all --no-restart ${plist[@]+"${plist[@]}"}
+wanted | while read -r section path; do
+  if [ "$path" = spacer ]; then
+    set -- '' --type small-spacer
+  elif [ "$section" = others ]; then
+    set -- "$path" --view fan --display folder --sort dateadded
+  else
+    set -- "$path"
+  fi
+  dockutil --add "$@" --section "$section" --no-restart ${plist[@]+"${plist[@]}"} >/dev/null
+done
+
+if [ ${#plist[@]} -eq 0 ]; then killall Dock || true; fi

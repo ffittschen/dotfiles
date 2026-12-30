@@ -1,0 +1,8 @@
+{{- if (eq .chezmoi.os "darwin") -}}
+#!/usr/bin/env bash
+
+set -eufo pipefail
+
+# Show ~/Library in Finder. It's a file flag, not a preference, so mise can't set it.
+chflags nohidden ~/Library
+{{ end -}}

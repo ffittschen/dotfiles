@@ -1,0 +1,82 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "file_finder": {
+    "include_ignored": "smart"
+  },
+  "file_scan_exclusions": [
+    "...",
+    "**/.claude/worktrees",
+    "bazel-*",
+    "ios/bazel-*",
+    "**/.build",
+    "**/.codegraph"
+  ],
+  "cli_default_open_behavior": "existing_window",
+  "semantic_tokens": "combined",
+  "which_key": {
+    "enabled": true
+  },
+  "show_edit_predictions": false,
+  "project_panel": {
+    "dock": "right",
+  },
+  "outline_panel": {
+    "dock": "right",
+  },
+  "collaboration_panel": {
+    "dock": "right",
+  },
+  "agent": {
+    "show_turn_stats": true,
+    "dock": "left",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "tree_view": true,
+    "dock": "right",
+  },
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry",
+    },
+    "cursor": {
+      "type": "registry",
+    },
+    "claude-acp": {
+      "default_config_options": {
+        "model": "default"
+      },
+      "type": "registry",
+    },
+  },
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+  },
+  "minimap": {
+    "show": "auto",
+  },
+  "buffer_font_fallbacks": ["Menlo", "Monaco", "Courier New", "monospace"],
+  "buffer_font_family": "Monaspace Argon NF",
+  "base_keymap": "Cursor",
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 14.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Monokai Pro (CE)",
+  },
+}

@@ -31,7 +31,7 @@ setup() { load helper; }
   use_kind work
   run test_chezmoi managed
   assert_ok
-  for file in README.md AGENTS.md test; do
+  for file in README.md AGENTS.md bootstrap.sh renovate.json test; do
     if grep -qx "$file" <<<"$output"; then echo "deployed: $file"; return 1; fi
   done
 }
@@ -51,4 +51,20 @@ setup() { load helper; }
       assert_has "test@example.com"
     done
   done
+}
+
+# chezmoi runs the script again whenever its text changes.
+@test "the Claude plugin script doesn't depend on the order of PATH" {
+  local home="$BATS_TEST_TMPDIR/home" script=.chezmoiscripts/50-install-claude-plugins.sh one other
+  use_kind work
+  run test_chezmoi cat "$home/$script"
+  assert_has "Claude Code is installed: false"
+  mkdir -p "$home/.local/bin" "$home/shims"
+  printf '#!/bin/bash\n' | tee "$home/.local/bin/claude" >"$home/shims/claude"
+  chmod +x "$home/.local/bin/claude" "$home/shims/claude"
+  one="$(PATH="$home/.local/bin:$home/shims:$PATH" test_chezmoi cat "$home/$script")"
+  other="$(PATH="$home/shims:$home/.local/bin:$PATH" test_chezmoi cat "$home/$script")"
+  [ "$one" = "$other" ]
+  run echo "$one"
+  assert_has "Claude Code is installed: true"
 }

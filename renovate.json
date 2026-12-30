@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits"],
+  "dependencyDashboard": { "enabled": false },
+  "timezone": "Europe/Berlin",
+  "minimumReleaseAge": "3 days",
+  "mise": {
+    "description": "`mise upgrade` on the Macs changes these versions.",
+    "enabled": false
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The mise release that bootstrap.sh installs, with the checksum of its install.sh",
+      "managerFilePatterns": ["/^bootstrap\\.sh$/"],
+      "matchStrings": [
+        "mise_version=\"(?<currentValue>[^\"]+)\"\\nmise_installer_sha256=\"(?<currentDigest>[a-f0-9]{64})\""
+      ],
+      "depNameTemplate": "mise",
+      "packageNameTemplate": "jdx/mise",
+      "datasourceTemplate": "github-release-attachments"
+    }
+  ]
+}

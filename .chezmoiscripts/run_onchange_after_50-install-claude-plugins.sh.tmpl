@@ -2,6 +2,7 @@
 #!/usr/bin/env bash
 set -eufo pipefail
 
+# Runs again once Claude Code is installed: {{ stat (joinPath .chezmoi.destDir ".local/bin/claude") | not | not }}
 command -v claude >/dev/null 2>&1 || exit 0
 
 # Register marketplaces (duplicates are idempotent)

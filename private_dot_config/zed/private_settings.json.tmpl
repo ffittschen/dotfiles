@@ -1,0 +1,7 @@
+{{- /* The shared settings, with ~/.config/zed/settings.local.json from this Mac merged over them. */ -}}
+{{- $settings := includeTemplate "zed-settings.json" . | fromJsonc -}}
+{{- $local := joinPath .chezmoi.destDir ".config/zed/settings.local.json" -}}
+{{- if stat $local -}}
+{{-   $settings = mergeOverwrite $settings (include $local | fromJsonc) -}}
+{{- end -}}
+{{ toPrettyJson $settings }}

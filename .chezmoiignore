@@ -1,9 +1,22 @@
 README.md
 AGENTS.md
 CLAUDE.md
+bootstrap.sh
+renovate.json
 test/
 .config/mise/conf.d/sixt.toml
 
-{{ if .work -}}
-.config/fish/functions/
+{{ if ne .chezmoi.os "darwin" -}}
+.config/mise/conf.d/machine.toml
+.config/mise/config.work.toml
+.config/mise/config.personal.toml
+.config/mise/miserc.toml
 {{ end -}}
+
+# Fish functions that aren't listed here stay local, so that private helpers don't end up in this public repo.
+.config/fish/functions/*
+!.config/fish/functions/cw.fish
+!.config/fish/functions/git-cleanup-merged.fish
+# .chezmoiremove deletes these, which ignoring them would prevent.
+!.config/fish/functions/fisher.fish
+!.config/fish/functions/posix-source.fish
