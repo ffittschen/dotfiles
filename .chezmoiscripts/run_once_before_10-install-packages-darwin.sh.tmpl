@@ -6,54 +6,36 @@ set -eufo pipefail
 {{ $taps := list -}}
 {{ $brews := list
     "aria2"
-    "ast-grep"
     "bat"
-    "cloc"
-    "curl"
     "difftastic"
     "fd"
     "dockutil"
     "eza"
     "fish"
     "fisher"
-    "gh"
-    "git"
     "git-lfs"
     "graphviz"
-    "htop"
     "httpie"
     "hyperfine"
-    "ijq"
-    "jq"
     "mas"
     "ripgrep"
     "tokei"
-    "mise"
     "ncdu"
     "shellcheck"
-    "speedtest-cli"
     "starship"
     "tree"
     "unxip"
     "xcbeautify"
-    "xclogparser"
-    "xcodes"
-    "xq"
     "zoxide" -}}
 {{ $casks := list
     "1password"
     "1password-cli"
     "appcleaner"
-    "github-copilot-for-xcode"
-    "cursor"
     "devcleaner"
     "elgato-stream-deck"
     "font-meslo-for-powerline"
     "gpg-suite-no-mail"
     "handbrake"
-    "iterm2"
-    "jordanbaird-ice"
-    "notion"
     "obsidian"
     "rectangle"
     "sf-symbols"
@@ -62,8 +44,7 @@ set -eufo pipefail
     "spotify"
     "suspicious-package"
     "tower"
-    "transmit"
-    "visual-studio-code" -}}
+    "transmit" -}}
 {{ $apps := dict
     "1Password for Safari" "1569813296"
     "Developer" "640199958"
@@ -93,25 +74,32 @@ set -eufo pipefail
     "hashicorp/tap"
     "hmarr/tap") -}}
 {{ $brews = concat $brews (list
-    "actionlint"
-    "ansible"
     "aws-iam-authenticator"
     "awscli"
     "colima"
     "crowdin"
     "docker"
     "docker-compose"
-    "docker-machine"
     "protolint"
     "hashicorp/tap/packer"
     "hmarr/tap/codeowners") -}}
 {{ $casks = concat $casks (list
-    "figma"
     "microsoft-teams"
     "onedrive"
     "orka3"
     "zoom") -}}
 {{ end -}}
+
+if [ ! -x "$HOME/.local/bin/mise" ]; then
+    mise_version="2026.10.25"
+    mise_installer_sha256="61cb4d61d523a90fc9c479891897f8d0bbf0f622bd909119c06d32cd2202a414"
+    mise_installer="$(mktemp)"
+    curl -fsSL --retry 5 --retry-all-errors -o "$mise_installer" \
+        "https://github.com/jdx/mise/releases/download/v${mise_version}/install.sh"
+    echo "${mise_installer_sha256}  ${mise_installer}" | shasum -a 256 --check --quiet
+    MISE_VERSION="v${mise_version}" bash "$mise_installer"
+    rm -f "$mise_installer"
+fi
 
 brew bundle --file=/dev/stdin <<EOF
 {{ range ($taps | sortAlpha | uniq) -}}
