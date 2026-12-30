@@ -97,6 +97,28 @@ read_log() { run cat "$LOG"; }
   assert_lacks "claude install" "extension install"
 }
 
+@test "Homebrew installs Arq on a personal Mac before mise gets to it" {
+  with_mise
+  fake brew '[ "$1" != list ]'
+  KIND=personal run bootstrap personal
+  assert_ok
+  run grep -A 1 "^brew install --cask arq" "$LOG"
+  assert_ok
+  assert_has "bootstrap packages apply --yes --manager brew-cask"
+}
+
+@test "Homebrew doesn't install Arq again, or on a work Mac" {
+  with_mise
+  with_homebrew
+  KIND=personal run bootstrap personal
+  assert_ok
+  fake brew '[ "$1" != list ]'
+  KIND=work run bootstrap work
+  assert_ok
+  read_log
+  assert_lacks "brew install"
+}
+
 @test "test mode skips sign-in parts" {
   with_homebrew
   with_mise

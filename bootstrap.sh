@@ -75,6 +75,10 @@ chezmoi apply --exclude=scripts "$HOME/.config/mise"
 
 step "Installing packages"
 "$mise" bootstrap packages apply --yes --manager brew
+# mise 2026.12.22 can't link Arq's command line tool, because Arq comes as an installer package.
+if [ "$kind" = personal ] && ! brew list --cask arq >/dev/null 2>&1; then
+  brew install --cask arq
+fi
 "$mise" bootstrap packages apply --yes --manager brew-cask
 
 step "Installing tools and applying macOS settings"
