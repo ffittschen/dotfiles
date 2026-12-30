@@ -6,6 +6,8 @@ eval "$(/usr/local/bin/brew shellenv)"
 {{   end -}}
 {{ end -}}
 
+export PATH="$HOME/.local/bin:$PATH"
+
 # >>> mise:activate >>> managed by mise — do not edit between markers
 eval "$(mise activate bash --shims)"
 # <<< mise:activate <<<

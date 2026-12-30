@@ -59,3 +59,18 @@ assert_lacks() {
     esac
   done
 }
+
+# Deploy everything but the scripts to the temporary home folder.
+deploy() {
+  use_kind "$1" && test_chezmoi apply --force --exclude=scripts
+}
+
+# Run a command in the temporary home folder with the few folders macOS puts on PATH for a new login.
+# /usr/bin/env, because an `env` shim from mise refuses to run next to an untrusted config.
+in_new_login() {
+  mkdir -p "$BATS_TEST_TMPDIR/home/.local/bin"
+  ln -sf "$HOME/.local/bin/mise" "$BATS_TEST_TMPDIR/home/.local/bin/mise"
+  cd "$BATS_TEST_TMPDIR/home" || return
+  /usr/bin/env -i HOME="$(pwd -P)" USER="$USER" TERM=xterm-256color \
+    PATH=/usr/bin:/bin:/usr/sbin:/sbin "$@" </dev/null
+}

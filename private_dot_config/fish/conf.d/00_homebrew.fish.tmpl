@@ -1,0 +1,10 @@
+# Runs before the other conf.d files, which check for tools Homebrew installs.
+{{ if eq .chezmoi.os "darwin" -}}
+if status --is-interactive
+{{   if lookPath "/opt/homebrew/bin/brew" -}}
+  cached_init /opt/homebrew/bin/brew shellenv fish
+{{   else if lookPath "/usr/local/bin/brew" -}}
+  cached_init /usr/local/bin/brew shellenv fish
+{{   end -}}
+end
+{{ end -}}

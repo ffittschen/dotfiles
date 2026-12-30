@@ -21,7 +21,7 @@
 {{- end -}}
 
 {{- if eq $work $personal -}}
-{{-   fail "this machine has to be either work or personal: answer yes to exactly one of them" -}}
+{{-   fail "this machine has to be either work or personal: answer yes to exactly one of them. Stored answers are changed with `chezmoi init --data=false`" -}}
 {{- end -}}
 
 data:

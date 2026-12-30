@@ -23,6 +23,29 @@ setup() { load helper; }
   done
 }
 
+@test "fish conf.d files parse" {
+  local file
+  deploy work
+  for file in "$BATS_TEST_TMPDIR"/home/.config/fish/conf.d/*.fish; do fish -n "$file"; done
+}
+
+@test "a new bash login finds mise" {
+  deploy work
+  run in_new_login /bin/bash -lc 'command -v mise'
+  assert_ok
+  assert_has "/.local/bin/mise"
+  assert_lacks "not found"
+}
+
+@test "a new fish login has the brew abbreviations" {
+  local brew_bin
+  brew_bin="$(dirname "$(command -v brew)")" || skip "needs Homebrew"
+  deploy work
+  run in_new_login "$brew_bin/fish" -lic 'abbr --show'
+  assert_ok
+  assert_has "-- bu " "-- ls "
+}
+
 @test "bash still loads bashrc" {
   run render work .bash_profile
   assert_ok

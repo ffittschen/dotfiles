@@ -21,6 +21,21 @@ setup() { load helper; }
   assert_has "either work or personal"
 }
 
+@test "stored answers for neither kind can be corrected" {
+  run init_data "work=false,personal=false,headless=false"
+  assert_has "chezmoi init --data=false"
+}
+
+@test "only files for the home folder are deployed" {
+  local file
+  use_kind work
+  run test_chezmoi managed
+  assert_ok
+  for file in README.md AGENTS.md test; do
+    if grep -qx "$file" <<<"$output"; then echo "deployed: $file"; return 1; fi
+  done
+}
+
 @test "known personal Macs need no answers" {
   DOTFILES_HOSTNAME=Mandalore run init_data ""
   assert_ok

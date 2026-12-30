@@ -57,6 +57,7 @@ SETTINGS
     ssh_config "$kind"
     run cat "$BATS_TEST_TMPDIR/ssh_config"
     assert_lacks AddKeysToAgent UseKeychain
+    assert_has "ControlPath ~/.ssh/sockets/%C"
     run ssh -G -F "$BATS_TEST_TMPDIR/ssh_config" example.com
     assert_ok
     assert_has "controlpersist 600" "serveraliveinterval 30" "/.ssh/sockets/"
