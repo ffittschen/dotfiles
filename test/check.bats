@@ -131,7 +131,7 @@ check() {
   fake "$FAKES/mise" 'echo "mise ERROR bad config" >&2; exit 1'
   run check
   [ "$status" -eq 2 ]
-  assert_has "Not checked" "bad config"
+  assert_has "Not checked" "bad config" "Not checked: casks and App Store apps"
 }
 
 @test "App Store can't be read" {

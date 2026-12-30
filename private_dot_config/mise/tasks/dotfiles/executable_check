@@ -99,6 +99,8 @@ if [ -n "$declared" ]; then
       not_checked "mas list"
     fi
   fi
+else
+  echo "  Not checked: casks and App Store apps, because mise bootstrap status failed."
 fi
 
 exit "$result"
