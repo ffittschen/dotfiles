@@ -1,0 +1,157 @@
+# What every Mac gets. Work and personal packages are in config.work.toml and config.personal.toml.
+# `mise bootstrap` applies this, `mise bootstrap status` compares it with the Mac.
+# mise 2026.10.25 ignores the newer [bootstrap.settings.macos.*] names, so this uses [bootstrap.macos.*].
+
+[bootstrap.brew]
+adopt = true
+homebrew_metadata = true
+
+[bootstrap.user]
+login_shell = "fish"
+
+[bootstrap.packages]
+"brew:aria2" = "latest"
+"brew:atuin" = "latest"
+"brew:bat" = "latest"
+"brew:bats-core" = "latest"
+"brew:difftastic" = "latest"
+"brew:docker" = "latest"
+"brew:docker-compose" = "latest"
+"brew:dockutil" = "latest"
+"brew:eza" = "latest"
+"brew:fd" = "latest"
+"brew:fish" = "latest"
+"brew:git-lfs" = "latest"
+"brew:graphviz" = "latest"
+"brew:homebrew-ffmpeg/ffmpeg/ffmpeg" = "latest"
+"brew:httpie" = "latest"
+"brew:hyperfine" = "latest"
+"brew:mas" = "latest"
+"brew:moor" = "latest"
+"brew:ripgrep" = "latest"
+"brew:shellcheck" = "latest"
+"brew:starship" = "latest"
+"brew:tmux" = "latest"
+"brew:tokei" = "latest"
+"brew:tree" = "latest"
+"brew:unxip" = "latest"
+"brew:xcbeautify" = "latest"
+"brew:zoxide" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:appcleaner" = "latest"
+"brew-cask:clearance" = "latest"
+"brew-cask:elgato-stream-deck" = "latest"
+"brew-cask:font-monaspace-nf" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:handbrake-app" = "latest"
+"brew-cask:netnewswire" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:rectangle" = "latest"
+"brew-cask:setapp" = "latest"
+"brew-cask:sf-symbols" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:soundsource" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:suspicious-package" = "latest"
+"brew-cask:thaw" = "latest"
+"brew-cask:tower" = "latest"
+"brew-cask:transmit" = "latest"
+"brew-cask:zed" = "latest"
+"mas:1569813296" = "latest" # 1Password for Safari
+"mas:425264550" = "latest"  # Blackmagic Disk Speed Test
+"mas:640199958" = "latest"  # Developer
+"mas:409203825" = "latest"  # Numbers
+"mas:409201541" = "latest"  # Pages
+"mas:1504940162" = "latest" # RocketSim
+
+[bootstrap.macos.defaults.NSGlobalDomain]
+# Dark mode
+AppleInterfaceStyle = "Dark"
+# Tap to click, together with the trackpad entries below
+"com.apple.mouse.tapBehavior" = 1
+# "Natural" scrolling
+"com.apple.swipescrolldirection" = true
+# Reach every control with Tab
+AppleKeyboardUIMode = 3
+# Hold a key to type umlauts
+ApplePressAndHoldEnabled = true
+KeyRepeat = 4
+InitialKeyRepeat = 10
+AppleLanguages = ["en-US", "de"]
+AppleLocale = "en_US@rg=dezzzz"
+AppleMeasurementUnits = "Centimeters"
+AppleMetricUnits = true
+NSAutomaticSpellingCorrectionEnabled = false
+AppleShowAllExtensions = true
+# Web Inspector in the context menu of web views
+WebKitDeveloperExtras = true
+
+[bootstrap.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+Clicking = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "com.apple.mouse.tapBehavior"
+host = "current"
+value = 1
+
+[bootstrap.macos.defaults."com.apple.universalaccess"]
+# Zoom by scrolling with Ctrl held, and follow the keyboard focus
+closeViewScrollWheelToggle = true
+HIDScrollZoomModifierMask = 262144
+closeViewZoomFollowsFocus = true
+
+[bootstrap.macos.defaults."com.apple.finder"]
+# New windows open the home folder
+NewWindowTarget = "PfHm"
+NewWindowTargetPath = "file://{{ .chezmoi.homeDir }}"
+AppleShowAllFiles = true
+ShowStatusBar = true
+# Search the current folder
+FXDefaultSearchScope = "SCcf"
+# List view
+FXPreferredViewStyle = "Nlsv"
+
+# Open these sections of the info window, and leave the others as they are
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "FXInfoPanesExpanded"
+path = ["General"]
+value = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "FXInfoPanesExpanded"
+path = ["OpenWith"]
+value = true
+
+[[bootstrap.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "FXInfoPanesExpanded"
+path = ["Privileges"]
+value = true
+
+[bootstrap.macos.defaults."com.apple.dock"]
+tilesize = 46
+mineffect = "scale"
+# Keep Spaces in their order
+mru-spaces = false
+autohide = true
+autohide-delay = 0.0
+show-recents = false
+
+# Rectangle tiles windows
+[bootstrap.macos.defaults."com.apple.WindowManager"]
+EnableTilingByEdgeDrag = false
+EnableTopTilingByEdgeDrag = false
+EnableTilingOptionAccelerator = false
+
+[bootstrap.macos.defaults."com.apple.Safari"]
+AutoOpenSafeDownloads = false
+IncludeDevelopMenu = true
+WebKitDeveloperExtrasEnabledPreferenceKey = true
+"com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" = true
+WebContinuousSpellCheckingEnabled = true
+WebAutomaticSpellingCorrectionEnabled = false
+AutoFillPasswords = true

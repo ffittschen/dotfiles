@@ -33,3 +33,4 @@ Temporary Items
 
 # Custom entries for this repository
 secrets
+/test/.cache/

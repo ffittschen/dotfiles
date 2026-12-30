@@ -1,0 +1,30 @@
+# Only on personal Macs. miserc.toml selects this file.
+
+[tools]
+swiftformat = "0.64.8"
+swiftlint = "0.65.1"
+
+[bootstrap.packages]
+"brew:git-filter-repo" = "latest"
+"brew:ollama" = "latest"
+"brew:yt-dlp" = "latest"
+"brew-cask:arq" = "latest"
+"brew-cask:brave-browser" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:cleanshot" = "latest"
+"brew-cask:daisydisk" = "latest"
+"brew-cask:deckset" = "latest"
+"brew-cask:orbstack" = "latest"
+"brew-cask:proton-drive" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:soulver" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:vlc" = "latest"
+"brew-cask:whatsapp" = "latest"
+"mas:937984704" = "latest"  # Amphetamine
+"mas:1292995895" = "latest" # HomeCam
+"mas:6748614170" = "latest" # Parachute Backup
+"mas:6471380298" = "latest" # StopTheMadness Pro
+"mas:899247664" = "latest"  # TestFlight
+"mas:904280696" = "latest"  # Things
+"mas:6785630295" = "latest" # Unforgetful

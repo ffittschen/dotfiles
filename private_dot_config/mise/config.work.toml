@@ -1,0 +1,31 @@
+# Only on work Macs. miserc.toml selects this file.
+# Anything that must not be public goes into a local file in conf.d that is not in the dotfiles repo.
+
+[tools]
+"github:dzanotto/teams-cli" = "0.1.8"
+"github:dzanotto/teams-streamdeck" = { version = "0.1.3", asset_pattern = "com.dario.teams-cli.streamDeckPlugin" }
+
+[bootstrap.packages]
+"brew:awscli" = "latest"
+"brew:buf" = "latest"
+"brew:colima" = "latest"
+"brew:crowdin" = "latest"
+"brew:docker-buildx" = "latest"
+"brew:grpcurl" = "latest"
+"brew:hashicorp/tap/packer" = "latest"
+"brew:hashicorp/tap/terraform" = "latest"
+"brew:hmarr/tap/codeowners" = "latest"
+"brew:kubernetes-cli" = "latest"
+"brew:lazygit" = "latest"
+"brew:llmfit" = "latest"
+"brew:protobuf" = "latest"
+"brew:protolint" = "latest"
+"brew:tailscale" = "latest"
+"brew-cask:maccy" = "latest"
+"brew-cask:microsoft-outlook" = "latest"
+"brew-cask:microsoft-teams" = "latest"
+"brew-cask:muesli" = "latest"
+"brew-cask:onedrive" = "latest"
+"brew-cask:orka3" = "latest"
+"brew-cask:virtualbuddy" = "latest"
+"brew-cask:zoom" = "latest"

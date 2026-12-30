@@ -30,8 +30,6 @@ fzf = "0.77.0"
 "conda:git" = "2.56.1"
 "conda:curl" = "8.24.0"
 fnox = "1.55.0"
-"github:dzanotto/teams-cli" = "0.1.8"
-"github:dzanotto/teams-streamdeck" = { version = "0.1.3", asset_pattern = "com.dario.teams-cli.streamDeckPlugin" }
 
 [settings]
 experimental = true

@@ -69,7 +69,7 @@ deploy() {
 # /usr/bin/env, because an `env` shim from mise refuses to run next to an untrusted config.
 in_new_login() {
   mkdir -p "$BATS_TEST_TMPDIR/home/.local/bin"
-  ln -sf "$HOME/.local/bin/mise" "$BATS_TEST_TMPDIR/home/.local/bin/mise"
+  ln -sf "${MISE_BIN:-$HOME/.local/bin/mise}" "$BATS_TEST_TMPDIR/home/.local/bin/mise"
   cd "$BATS_TEST_TMPDIR/home" || return
   /usr/bin/env -i HOME="$(pwd -P)" USER="$USER" TERM=xterm-256color \
     PATH=/usr/bin:/bin:/usr/sbin:/sbin "$@" </dev/null

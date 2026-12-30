@@ -1,0 +1,2 @@
+# Loads config.work.toml or config.personal.toml next to config.toml.
+env = ["{{ if .work }}work{{ else }}personal{{ end }}"]
