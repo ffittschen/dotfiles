@@ -91,6 +91,16 @@ declared() {
   HOMEBREW_NO_AUTO_UPDATE=1 xargs brew info --cask --json=v2 <"$BATS_TEST_TMPDIR/names" >/dev/null
 }
 
+@test "App Store apps exist" {
+  local id pids=()
+  for id in $(declared mas); do
+    mas info "$id" >/dev/null 2>&1 || { echo "$id"; false; } &
+    pids+=("$!")
+  done
+  [ "${#pids[@]}" -gt 10 ]
+  for id in "${pids[@]}"; do wait "$id"; done
+}
+
 @test "settings keep the user's values" {
   run render work .config/mise/conf.d/machine.toml
   assert_ok
