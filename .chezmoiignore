@@ -1,6 +1,7 @@
 README.md
 AGENTS.md
 CLAUDE.md
+test/
 .config/mise/conf.d/sixt.toml
 
 {{ if .work -}}

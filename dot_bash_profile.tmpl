@@ -5,19 +5,12 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(/usr/local/bin/brew shellenv)"
 {{   end -}}
 {{ end -}}
-complete -C /opt/homebrew/bin/mc mc
 
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:{{ .chezmoi.homeDir }}/.lmstudio/bin"
-# End of LM Studio CLI section
+export PATH="$HOME/.local/bin:$PATH"
 
 # >>> mise:activate >>> managed by mise — do not edit between markers
 eval "$(mise activate bash --shims)"
 # <<< mise:activate <<<
 
-# >>> otty bash-profile shim >>>
-# Otty: login bash reads the profile, not ~/.bashrc — pull it in so
-# the shell-integration block in ~/.bashrc is reached (e.g. in tmux).
+# Login bash reads this file, not ~/.bashrc.
 if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then . "$HOME/.bashrc"; fi
-# <<< otty bash-profile shim >>>

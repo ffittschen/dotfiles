@@ -1,36 +1,20 @@
 [user]
 	name = Florian Fittschen
-	{{ if .work -}}
+	{{ if .test -}}
+	email = test@example.com
+	{{ else if .work -}}
 	email = {{ (onepasswordDetailsFields "g2aebt3pfbdsnmfxtydd6ll7ce" .work_vault).username.value }}
 	{{ else if .personal -}}
 	email = {{ (onepasswordDetailsFields "554xae6ewnhpjn4d3qji57bbpq" .personal_vault).username.value }}
 	{{ end -}}
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII7YXe2pppDnBfTcAyTZaMuIYD6nof8BdO4NQtwyYDbf
-	# signingkey = {{ .chezmoi.homeDir }}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/697ad4ac4ea4ad98bd9aee5cbcaa12b6.pub
+
+[branch]
+	# Most recently used branches first.
+	sort = -committerdate
 
 [core]
-	# Global `.gitignore`
-	excludesfile = ~/.config/git/ignore
-	
-	# Don't prompt for commit messages for merge commits.
-	mergeoptions = --no-edit
-	commitGraph = true
-
-	# Make `git rebase` safer on OS X
-	# More info: <http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/>
-	trustctime = false
-
-	editor = code --wait
-	attributesfile = ~/.gitattributes
-
-[apply]
-	# Cleanup whitespace by default when apply patches.
-	whitespace = fix
-
-[color]
-	# Use colors in Git commands that are capable of colored output when
-	# outputting to the terminal. (This is the default setting in Git ≥ 1.8.4.)
-	ui = auto
+	editor = zed --wait
 
 [commit]
 	gpgsign = true
@@ -38,17 +22,15 @@
 [credential]
 	helper = osxkeychain
 [credential "https://github.com"]
-	helper =
+	helper = 
 	helper = !{{ .chezmoi.homeDir }}/.local/share/mise/shims/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper =
+	helper = 
 	helper = !{{ .chezmoi.homeDir }}/.local/share/mise/shims/gh auth git-credential
 
 [diff]
-	# Use the slower but better patience diff algorithm
-	algorithm = patience
-	# Use new diff algorithm to make e.g. function diffs look better.
-	compactionheuristic = true
+	# As readable as patience, but faster
+	algorithm = histogram
 	# Detect copies as well as renames
 	renames = copies
 
@@ -69,16 +51,14 @@
 	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
 	allowedSignersFile = ~/.config/git/allowed_signers
 
-[help]
-	# Autocorrect mistyped commands.
-	autocorrect = 1
-
 [init]
 	defaultBranch = main
 
 [merge]
 	# Include summaries of merged commits in newly created merge commit messages
 	log = true
+	# Also show the original text in conflicts
+	conflictStyle = zdiff3
 
 [mergetool]
 	# Don't prompt before opening the merge tool.
@@ -89,8 +69,8 @@
 	keepTemporaries = false
 
 [push]
-	# Push to the set upstream branch being tracked by default.
-	default = simple
+	# The first push of a new branch works without `-u`
+	autoSetupRemote = true
 
 [pull]
 	# Default to rebasing on pulls
@@ -99,3 +79,14 @@
 [rebase]
 	# Run `git stash` if needed before a `git rebase`
 	autoStash = true
+
+[remote]
+	# `gh stack` needs this in repositories with several remotes
+	pushDefault = origin
+
+[rerere]
+	# Reuse conflict resolutions, so `gh stack` doesn't ask again in every layer
+	enabled = true
+
+[tag]
+	sort = version:refname

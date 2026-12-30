@@ -32,15 +32,4 @@ Temporary Items
 # End of https://www.gitignore.io/api/macos
 
 # Custom entries for this repository
-/ssh/id_*
-/ssh/id_rsa
-/ssh/*_rsa*
-/ssh/known_hosts
-/gnupg/*.d/
-/gnupg/*.db
-/gnupg/*.gpg
-/gnupg/*.kbx
-/gnupg/*.private.*
-bundle/cache
 secrets
-rbenv/*/

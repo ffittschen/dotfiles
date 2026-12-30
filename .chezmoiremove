@@ -1,0 +1,8 @@
+.iterm2_shell_integration.fish
+.config/fish/fish_plugins
+.config/fish/functions/fisher.fish
+.config/fish/functions/posix-source.fish
+.config/fish/completions/fisher.fish
+.config/fish/completions/mc.fish
+.gnupg/gpg.conf
+.gnupg/gpg-agent.conf
