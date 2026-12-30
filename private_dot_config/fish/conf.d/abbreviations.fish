@@ -17,7 +17,7 @@ end
 
 abbr --add -g o 'open .'
 
-if type -q gittower
+if type -q brew
   abbr --add -g bu 'brew update && brew upgrade && brew cleanup'
 end
 
