@@ -10,6 +10,11 @@ test/
 .config/mise/config.personal.toml
 .config/mise/miserc.toml
 {{ end -}}
-{{ if .work -}}
-.config/fish/functions/
-{{ end -}}
+
+# Fish functions that aren't listed here stay local, so that private helpers don't end up in this public repo.
+.config/fish/functions/*
+!.config/fish/functions/cw.fish
+!.config/fish/functions/git-cleanup-merged.fish
+# .chezmoiremove deletes these, which ignoring them would prevent.
+!.config/fish/functions/fisher.fish
+!.config/fish/functions/posix-source.fish
