@@ -97,6 +97,19 @@ read_log() { run cat "$LOG"; }
   assert_has "defaults write NSGlobalDomain AppleLocale -string $region"
 }
 
+@test "a second run repeats a mise update that failed" {
+  with_homebrew
+  pin="$(sed -n 's/^mise_version="v\(.*\)"$/\1/p' "$REPO/bootstrap.sh")"
+  fake mise 'if [ "$1" = --version ]; then echo "'"$pin"' macos-arm64 (2026-12-28)"; fi
+if [ "$1" = exec ]; then while [ "$1" != -- ]; do shift; done; shift; [ "$1" = claude ] || exec "$@"; fi'
+  mv "$FAKES/mise" "$FAKE_HOME/.local/bin/mise"
+  run bootstrap work
+  assert_ok
+  read_log
+  assert_has "mise self-update --yes"
+  assert_lacks curl
+}
+
 @test "a second run repeats no installer" {
   with_homebrew
   with_mise
@@ -154,7 +167,7 @@ read_log() { run cat "$LOG"; }
   with_mise
   KIND=personal run bootstrap work
   assert_fails
-  assert_has "set up as personal"
+  assert_has "set up as personal" "~/.local/bin/mise exec chezmoi -- chezmoi init --data=false"
   read_log
   assert_lacks "chezmoi apply" "packages apply"
 }

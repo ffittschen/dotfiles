@@ -60,8 +60,11 @@ if [ ! -x "$mise" ]; then
   echo "$mise_installer_sha256  $downloads/mise-install.sh" | shasum -a 256 --check --quiet ||
     fail "mise's installer doesn't have the expected checksum."
   MISE_VERSION="$mise_version" bash "$downloads/mise-install.sh"
-  "$mise" self-update --yes
 fi
+# Also when an earlier run stopped before the update.
+case "v$("$mise" --version)" in
+  "$mise_version "*) "$mise" self-update --yes ;;
+esac
 
 step "Preparing the $kind configuration"
 chezmoi init --promptBool "$answers"
@@ -70,7 +73,8 @@ case "$(chezmoi data --format json | tr -d ' \n')" in
   *) actual=personal ;;
 esac
 [ "$actual" = "$kind" ] ||
-  fail "This Mac is already set up as $actual. To change that, run: chezmoi init --data=false"
+  fail "This Mac is already set up as $actual. To change that, run:
+  ~/.local/bin/mise exec chezmoi -- chezmoi init --data=false"
 chezmoi apply --exclude=scripts "$HOME/.config/mise"
 
 step "Installing packages"
