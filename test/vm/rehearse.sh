@@ -118,7 +118,7 @@ step "Trying a wrong mise checksum"
 guest_bash <<'GUEST'
 set -e
 mv ~/.local/bin/mise ~/mise-aside
-sed -i '' 's/^mise_installer_sha256=.*/mise_installer_sha256="0000"/' ~/.local/share/chezmoi/bootstrap.sh
+sed -i '' 's/^mise_installer_sha256=.*/mise_installer_sha256="0000000000000000000000000000000000000000000000000000000000000000"/' ~/.local/share/chezmoi/bootstrap.sh
 GUEST
 if bootstrap; then fail "A wrong checksum didn't stop the run."; fi
 if guest test -e .local/bin/mise; then fail "mise was installed despite the wrong checksum."; fi
